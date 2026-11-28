@@ -27,7 +27,6 @@ const sharedTheme = {
   logo: { src: '/icons/icon32.png', alt: 'Vue Inspector' },
   logoLink: { link: landingHref(), target: '_self', rel: 'noopener' } as const,
   siteTitle: 'Vue Inspector',
-  socialLinks: [{ icon: 'github' as const, link: 'https://github.com/FirsakovAE/qa-tools' }],
 }
 
 const sidebarEn = [
@@ -166,7 +165,6 @@ export default defineConfig({
         ...sharedTheme,
         nav: [
           { component: 'VPNavBarRootLandingLink', props: { text: 'Home' } },
-          { text: 'GitHub', link: 'https://github.com/FirsakovAE/qa-tools' },
         ],
         sidebar: sidebarEn,
         footer: { message: 'GPL-3.0 licensed.' },
@@ -183,7 +181,6 @@ export default defineConfig({
         ...sharedTheme,
         nav: [
           { component: 'VPNavBarRootLandingLink', props: { text: 'Главная' } },
-          { text: 'GitHub', link: 'https://github.com/FirsakovAE/qa-tools' },
         ],
         sidebar: [
           {

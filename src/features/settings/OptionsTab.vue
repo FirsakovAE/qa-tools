@@ -39,8 +39,8 @@ import type { BreakpointItem, MockRule } from '@/types/inspector'
 import { useI18n, type MessageKey } from '@/i18n'
 import type { NetworkEntry } from '@/types/network'
 
-import type { GitHubRelease, ReleaseDisplayInfo } from '@/services/githubReleaseService'
-import { compareVersions } from '@/services/githubReleaseService'
+import type { Release, ReleaseDisplayInfo } from '@/services/releaseService'
+import { compareVersions } from '@/services/releaseService'
 import { ignoreVersion } from '@/composables/useUpdateChecker'
 import { useRuntime } from '@/runtime'
 import { postToContentScript } from '@/utils/postToContentScript'
@@ -51,7 +51,7 @@ const AiSection = defineAsyncComponent(() => import('@/features/ai/AiSection.vue
 // -------------------- PROPS --------------------
 const props = defineProps<{
   scrollToAnchor?: string | null
-  pendingAboutRelease?: GitHubRelease | null
+  pendingAboutRelease?: Release | null
 }>()
 
 const emit = defineEmits<{

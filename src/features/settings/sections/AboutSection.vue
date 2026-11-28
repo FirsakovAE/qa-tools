@@ -3,17 +3,16 @@ import { ref, computed } from 'vue'
 import { useI18n } from '@/i18n'
 import type { InspectorSettings } from '@/settings/inspectorSettings'
 import { Button } from '@/components/ui/button'
-import { ExternalLink, Github, BookOpen, FileText, RefreshCw, Loader2 } from 'lucide-vue-next'
+import { ExternalLink, BookOpen, FileText, RefreshCw, Loader2 } from 'lucide-vue-next'
 import { useRuntime } from '@/runtime'
 import { isChromeStoreBuild } from '@/distribution'
 import {
   fetchReleaseByTag,
   fetchLatestRelease,
   compareVersions,
-  getGithubRepoUrl,
   getPublishedDocsIntroductionUrl,
   type ReleaseDisplayInfo,
-} from '@/services/githubReleaseService'
+} from '@/services/releaseService'
 
 defineProps<{
   settings: InspectorSettings
@@ -39,7 +38,6 @@ const appVersion = computed(() => {
 const loadingReleaseNotes = ref(false)
 const loadingCheckUpdates = ref(false)
 
-const githubRepoUrl = getGithubRepoUrl()
 const docsIntroductionUrl = getPublishedDocsIntroductionUrl()
 
 async function handleReleaseNotes() {
@@ -184,20 +182,6 @@ async function handleCheckUpdates() {
     <div class="border-t border-border pt-4 space-y-3">
       <h4 class="text-sm font-semibold">{{ t('common.links') }}</h4>
       <div class="flex flex-wrap items-center gap-2">
-        <Button
-          v-if="!isChromeStoreBuild"
-          variant="outline"
-          size="sm"
-          class="h-8 justify-start gap-2"
-          as="a"
-          :href="githubRepoUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Github class="w-3.5 h-3.5 shrink-0" />
-          GitHub
-          <ExternalLink class="w-3 h-3 ml-1 shrink-0 opacity-50" />
-        </Button>
         <Button
           variant="outline"
           size="sm"

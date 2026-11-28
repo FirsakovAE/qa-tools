@@ -14,7 +14,7 @@ title: About
 
 ## Actions
 
-**Release notes** есть всегда. В расширении загружается релиз GitHub с тегом текущей версии. В standalone загружается последний релиз. Пока идёт загрузка, кнопка недоступна.
+**Release notes** есть всегда. В расширении загружается релиз с тегом текущей версии. В standalone загружается последний релиз. Пока идёт загрузка, кнопка недоступна.
 
 **Check for updates** есть только в расширении. Загружается последний релиз, и его тег сравнивается с версией из манифеста. Нет версии в манифесте — сравнение идёт с `0.0.0`. Более новый тег открывает **Update Available**. Тот же или более старый тег открывает **Up to Date**.
 
@@ -26,11 +26,11 @@ title: About
 | **Update Available** | **Download new version** и номер версии, затем **What's New**. **Ignore** запоминает эту версию, и всплывающее уведомление об обновлении её пропускает, пока не выйдет другая. **Download** сохраняет первый файл релиза и недоступна, если файла нет |
 | **Up to Date** | **You're up to date!** и **Version … is the latest.** Затем **Current Release Notes**, если у релиза есть заметки |
 
-Неудачный запрос показывает ошибку в карточке. Тексты: **Could not determine current version.**, **No release data available.**, **Failed to fetch release notes.**, **Failed to check for updates.**, **Release not found.**, **GitHub API rate limit exceeded. Resets at …**, **GitHub API error:** и статус, либо **Network error**.
+Неудачный запрос показывает ошибку в карточке. Тексты: **Could not determine current version.**, **No release data available.**, **Failed to fetch release notes.**, **Failed to check for updates.**, **Release not found.**, **Release request failed:** и статус, либо **Network error**.
 
 ## Links
 
-**GitHub** открывает [https://github.com/FirsakovAE/qa-tools](https://github.com/FirsakovAE/qa-tools). **Docs** открывает [https://vue-inspector.dev/docs/](https://vue-inspector.dev/docs/).
+**Docs** открывает [https://vue-inspector.dev/docs/](https://vue-inspector.dev/docs/).
 
 ## Footer
 

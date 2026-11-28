@@ -4,7 +4,7 @@
  */
 
 import { formatDuration } from './modelStatus'
-import { GITHUB_REPO_SLUG } from '@/services/githubReleaseService'
+import { SITE_ROOT } from '@/services/releaseService'
 import { BUILTIN_PROVIDERS, aiCredentials, connectionSignature, customProvider } from './credentials'
 import { CUSTOM_PRESETS, baseUrlHost, isCustomProvider, isLocalUrl } from './customProviders'
 import type {
@@ -713,7 +713,7 @@ function builtinEndpoint(req: ChatRequest, stream: boolean): Endpoint {
     Authorization: `Bearer ${req.key}`,
   }
   if (req.provider === 'openrouter') {
-    headers['HTTP-Referer'] = `https://github.com/${GITHUB_REPO_SLUG}`
+    headers['HTTP-Referer'] = SITE_ROOT
     headers['X-Title'] = 'Vue Inspector'
   }
   const body: Record<string, unknown> = { messages: req.messages, temperature: 0.2 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { ref, computed, onMounted, onUnmounted, watch, defineAsyncComponent } from 'vue'
-  import type { GitHubRelease } from '@/services/githubReleaseService'
+  import type { Release } from '@/services/releaseService'
   import {
     Box,
     DatabaseIcon,
@@ -413,10 +413,10 @@ const UI_FEATURE_FLAGS: UIFeatureFlags = {
   }
 
   // Pending About release data (from toast "Preview" button)
-  const pendingAboutRelease = ref<GitHubRelease | null>(null)
+  const pendingAboutRelease = ref<Release | null>(null)
 
   function handleNavigateToAbout(event: Event) {
-    const release = (event as CustomEvent).detail?.release as GitHubRelease
+    const release = (event as CustomEvent).detail?.release as Release
     if (release) {
       pendingAboutRelease.value = release
       activeTab.value = 'options'

@@ -1425,7 +1425,7 @@ The text is: **A DevTools extension for inspecting Vue.js applications — compo
 
 ## Actions
 
-**Release notes** is always shown. In the extension it loads the GitHub release whose tag is the current version. In standalone it loads the latest release. While it loads, the button is disabled.
+**Release notes** is always shown. In the extension it loads the release whose tag is the current version. In standalone it loads the latest release. While it loads, the button is disabled.
 
 **Check for updates** is shown only in the extension. It loads the latest release and compares that tag with the manifest version. A missing manifest version is compared as \`0.0.0\`. A newer tag opens **Update Available**. The same or an older tag opens **Up to Date**.
 
@@ -1437,11 +1437,11 @@ The card closes with Back or Escape.
 | **Update Available** | **Download new version** and the version, then **What's New**. **Ignore** remembers this version so the update toast skips it until a different version is published. **Download** saves the first file attached to the release and is disabled when there is no file |
 | **Up to Date** | **You're up to date!** and **Version … is the latest.** Then **Current Release Notes** when the release has notes |
 
-A failed request shows the error in the card. The messages are **Could not determine current version.**, **No release data available.**, **Failed to fetch release notes.**, **Failed to check for updates.**, **Release not found.**, **GitHub API rate limit exceeded. Resets at …**, **GitHub API error:** and the status, or **Network error**.
+A failed request shows the error in the card. The messages are **Could not determine current version.**, **No release data available.**, **Failed to fetch release notes.**, **Failed to check for updates.**, **Release not found.**, **Release request failed:** and the status, or **Network error**.
 
 ## Links
 
-**GitHub** opens [https://github.com/FirsakovAE/qa-tools](https://github.com/FirsakovAE/qa-tools). **Docs** opens [https://vue-inspector.dev/docs/](https://vue-inspector.dev/docs/).
+**Docs** opens [https://vue-inspector.dev/docs/](https://vue-inspector.dev/docs/).
 
 ## Footer
 

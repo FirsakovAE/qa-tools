@@ -338,7 +338,7 @@ img{max-width:100%;display:block}
 .glow-hero{width:800px;height:800px;background:var(--accent);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.06}
 
 /* ─── Fade-in animation ─── */
-/* Progressive enhancement: content visible by default (works without JS, e.g. on GitHub Pages) */
+/* Progressive enhancement: content visible by default (works without JS) */
 .fade-in{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
 .fade-in.visible{opacity:1;transform:translateY(0)}
 
@@ -378,7 +378,6 @@ img{max-width:100%;display:block}
       <a href="#releases">Releases</a>
       <a href="#support">Support</a>
       <a href="./docs/index.html">Documentation</a>
-      <a href="https://github.com/FirsakovAE/qa-tools" target="_blank" rel="noopener">GitHub</a>
     </nav>
     <button class="hamburger" onclick="document.getElementById('mobileNav').classList.toggle('open')" aria-label="Menu">
       <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -389,7 +388,6 @@ img{max-width:100%;display:block}
       <a href="#releases" onclick="this.parentElement.classList.remove('open')">Releases</a>
       <a href="#support" onclick="this.parentElement.classList.remove('open')">Support</a>
       <a href="./docs/index.html" onclick="this.parentElement.classList.remove('open')">Documentation</a>
-      <a href="https://github.com/FirsakovAE/qa-tools" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
@@ -410,10 +408,6 @@ No proxies. No rebuilds. No DevTools limitations.
           <a id="heroCta" class="btn btn-primary" href="#installation">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v8m0 0l-3-3m3 3l3-3M6 15h12"/></svg>
             Download
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/FirsakovAE/qa-tools" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            GitHub
           </a>
         </div>
       </div>
@@ -585,10 +579,6 @@ No proxies. No rebuilds. No DevTools limitations.
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v8m0 0l-3-3m3 3l3-3M6 15h12"/></svg>
         Download Extension
       </a>
-      <a class="btn btn-secondary" href="https://github.com/FirsakovAE/qa-tools" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        View on GitHub
-      </a>
     </div>
   </div>
 </section>
@@ -620,8 +610,6 @@ No proxies. No rebuilds. No DevTools limitations.
         Vue Inspector
       </span>
       <span>&middot;</span>
-      <a href="https://github.com/FirsakovAE/qa-tools" target="_blank" rel="noopener">GitHub</a>
-      <span>&middot;</span>
       <span>© 2026 FirsakovAE</span>
       <span>&middot;</span>
       <span>Licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPLv3</a></span>
@@ -649,7 +637,7 @@ No proxies. No rebuilds. No DevTools limitations.
   <script>
     // ── Bookmarklet ──
     (function(){
-      // Site root = directory of this page (GitHub Pages and Cloudflare both serve it under /qa-tools/)
+      // Site root = directory of this page
       function getStandaloneBaseURL() {
         return new URL('.', location.href).href.replace(/\/$/, '');
       }
@@ -747,21 +735,15 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
       sel.addRange(range);
     }
     // ── Release (inline: runs even if main.js fails) ──
-    // Site feed (scripts/releaseFeed.ts) first; GitHub API only works while the repo is public.
+    // Site feed, see scripts/releaseFeed.ts
     (async function(){
       async function loadRelease() {
-        var sources = ['./releases/latest.json', 'https://api.github.com/repos/FirsakovAE/qa-tools/releases/latest'];
-        for (var i = 0; i < sources.length; i++) {
-          try {
-            var r = await fetch(sources[i]);
-            if (!r.ok) continue;
-            var json = await r.json();
-            if (!json || !json.tag_name) continue;
-            (json.assets || []).forEach(function(a){ a.browser_download_url = new URL(a.browser_download_url, r.url).href; });
-            return json;
-          } catch (e) {}
-        }
-        throw new Error('No release source available');
+        var r = await fetch('./releases/latest.json');
+        if (!r.ok) throw new Error('Release feed unavailable');
+        var json = await r.json();
+        if (!json || !json.tag_name) throw new Error('Release feed is empty');
+        (json.assets || []).forEach(function(a){ a.browser_download_url = new URL(a.browser_download_url, r.url).href; });
+        return json;
       }
       try {
         var data = await loadRelease();
@@ -773,8 +755,6 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
         if (data.assets && data.assets.length > 0) {
           var zip = data.assets.find(function(a){ return a.name.indexOf('.zip')>=0 || a.name.indexOf('.crx')>=0 || a.name.toLowerCase().indexOf('extension')>=0; });
           dlUrl = zip ? zip.browser_download_url : data.assets[0].browser_download_url;
-        } else {
-          dlUrl = 'https://github.com/FirsakovAE/qa-tools/archive/refs/tags/' + version + '.zip';
         }
         var card = document.getElementById('releaseCard');
         if (!card) return;
@@ -785,7 +765,7 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
         if (ctaDl && dlUrl) { ctaDl.href = dlUrl; ctaDl.target = '_blank'; }
       } catch (err) {
         var card = document.getElementById('releaseCard');
-        if (card) card.innerHTML = '<div class="release-error">Failed to load release info. Visit <a href="https://github.com/FirsakovAE/qa-tools/releases" target="_blank">GitHub Releases</a> directly.</div>';
+        if (card) card.innerHTML = '<div class="release-error">Failed to load release info. Please try again later.</div>';
       }
     })();
   </script>

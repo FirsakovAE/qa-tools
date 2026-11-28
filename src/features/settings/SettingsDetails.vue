@@ -9,7 +9,7 @@ import type { BreakpointItem, MockRule, FavoriteItem, PiniaFavoriteItem, SavedFi
 import { propOverridePathLabel } from '@/utils/propOverrides'
 import JsonEditor from '@/components/JsonEditor.vue'
 import { replaceHeaderLinkRulesForHeaderName } from '@/utils/networkHeaderLinks'
-import type { ReleaseDisplayInfo } from '@/services/githubReleaseService'
+import type { ReleaseDisplayInfo } from '@/services/releaseService'
 import { isChromeStoreBuild } from '@/distribution'
 import { mediaUrls, getMediaBlob, getWallpaperBlob } from '@/settings/mediaStore'
 import { ScrollArea } from '@/components/ui/scroll-area'

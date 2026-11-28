@@ -5,8 +5,8 @@ import { useRuntime } from '@/runtime'
 import {
   fetchLatestRelease,
   compareVersions,
-  type GitHubRelease,
-} from '@/services/githubReleaseService'
+  type Release,
+} from '@/services/releaseService'
 
 const CHECK_INTERVAL = 24 * 60 * 60 * 1000
 const LAST_CHECK_KEY = 'update-checker-last-check'
@@ -62,7 +62,7 @@ export function useUpdateChecker() {
     }
   }
 
-  const navigateToAbout = (release: GitHubRelease) => {
+  const navigateToAbout = (release: Release) => {
     window.dispatchEvent(
       new CustomEvent('vue-inspector:navigate-about', {
         detail: { release },
@@ -70,7 +70,7 @@ export function useUpdateChecker() {
     )
   }
 
-  const showUpdateToast = (remoteVersion: string, release: GitHubRelease) => {
+  const showUpdateToast = (remoteVersion: string, release: Release) => {
     try {
       const id = toast.custom(markRaw(CustomUpdateNotification), {
         duration: 10000,
