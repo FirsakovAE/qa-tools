@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // Cloudflare Pages project → https://vue-inspector.pages.dev
+  // Cloudflare Pages project → https://vue-inspector.dev (custom domain; also vue-inspector.pages.dev)
   "name": "vue-inspector",
   "compatibility_date": "2026-11-28",
   // Assembled by `npm run build` (vite.config.ts → prepare-site).

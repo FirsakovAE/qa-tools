@@ -37,7 +37,7 @@ export interface ReleaseDisplayInfo {
 export const GITHUB_REPO_SLUG = 'FirsakovAE/qa-tools'
 
 /** Site on Cloudflare Pages (`wrangler.jsonc`), no trailing slash. Works when the repository is private. */
-export const CLOUDFLARE_SITE_ROOT = 'https://vue-inspector.pages.dev'
+export const CLOUDFLARE_SITE_ROOT = 'https://vue-inspector.dev'
 
 const REPO = GITHUB_REPO_SLUG
 const API_BASE_URL = `https://api.github.com/repos/${REPO}/releases`

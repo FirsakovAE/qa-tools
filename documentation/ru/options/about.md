@@ -30,7 +30,7 @@ title: About
 
 ## Links
 
-**GitHub** открывает [https://github.com/FirsakovAE/qa-tools](https://github.com/FirsakovAE/qa-tools). **Docs** открывает [https://vue-inspector.pages.dev/docs/](https://vue-inspector.pages.dev/docs/).
+**GitHub** открывает [https://github.com/FirsakovAE/qa-tools](https://github.com/FirsakovAE/qa-tools). **Docs** открывает [https://vue-inspector.dev/docs/](https://vue-inspector.dev/docs/).
 
 ## Footer
 

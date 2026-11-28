@@ -124,7 +124,7 @@ chrome://extensions/
 Open:
 
 ```text
-https://vue-inspector.pages.dev/
+https://vue-inspector.dev/
 ```
 
 Drag the bookmark and launch it on the target page.

@@ -223,7 +223,7 @@ export default defineConfig(({ mode }) => {
         writeGithubPagesRedirect({
           siteDir: sitePath,
           outDir: join(process.cwd(), 'docs'),
-          targetOrigin: 'https://vue-inspector.pages.dev',
+          targetOrigin: 'https://vue-inspector.dev',
           repoPrefix: 'qa-tools',
         })
       }
