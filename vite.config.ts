@@ -9,6 +9,7 @@ import { join, dirname, normalize, posix } from 'path'
 import { execFileSync } from 'node:child_process'
 import { writeReleaseFeed } from './scripts/releaseFeed.ts'
 import { writeGithubPagesRedirect } from './scripts/githubPagesRedirect.ts'
+import { writeSitemap } from './scripts/sitemap.ts'
 
 export default defineConfig(({ mode }) => {
   const chromeStore = mode === 'chrome'
@@ -218,6 +219,7 @@ export default defineConfig(({ mode }) => {
         // CORS как у GitHub Pages — букмарклет и standalone iframe грузят файлы с чужих origin.
         copyFileSync(join(sitePath, 'docs', '404.html'), join(sitePath, '404.html'))
         writeFileSync(join(sitePath, '_headers'), '/*\n  Access-Control-Allow-Origin: *\n', 'utf-8')
+        writeSitemap({ siteDir: sitePath, origin: 'https://vue-inspector.dev' })
 
         // 6. Временно: docs/ (GitHub Pages) — редирект на Cloudflare
         writeGithubPagesRedirect({
