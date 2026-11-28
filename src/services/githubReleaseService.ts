@@ -2,8 +2,8 @@
  * Release info service
  *
  * Reads the static release feed published with the site (`{site}/releases/*.json`, see
- * `scripts/releaseFeed.ts`): Cloudflare first, then GitHub Pages. The GitHub Releases API is the
- * last fallback (ETag caching, 60 unauthenticated requests/hour, unavailable for a private repo).
+ * `scripts/releaseFeed.ts`) on Cloudflare. The GitHub Releases API is the fallback
+ * (ETag caching, 60 unauthenticated requests/hour, unavailable for a private repo).
  */
 
 export interface GitHubRelease {
@@ -64,10 +64,7 @@ export function getPublishedDocsIntroductionUrl(): string {
   return `${CLOUDFLARE_SITE_ROOT}/docs/index.html`
 }
 
-const RELEASE_FEED_ROOTS = [
-  `${CLOUDFLARE_SITE_ROOT}/releases`,
-  `${getGithubPagesProjectSiteRoot()}/releases`,
-]
+const RELEASE_FEED_ROOTS = [`${CLOUDFLARE_SITE_ROOT}/releases`]
 
 const etagCache = new Map<string, { etag: string; data: GitHubRelease }>()
 

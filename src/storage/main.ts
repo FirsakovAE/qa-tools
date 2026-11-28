@@ -10,7 +10,8 @@
  * so all websites share the same IndexedDB regardless of top-level site.
  *
  * On first load, migrates data from the legacy databases
- * (vue-inspector-standalone, vue-inspector-media) into central-store.
+ * (vue-inspector-standalone, vue-inspector-media) into central-store,
+ * then copies everything from the previous site origin (GitHub Pages) if this store is empty.
  */
 
 import {
@@ -379,6 +380,147 @@ async function migrateFromLegacyDatabases(): Promise<void> {
 }
 
 // ────────────────────────────────────────
+// Export / import of the whole store
+// ────────────────────────────────────────
+
+interface StoreExport {
+  settings: Record<string, unknown>
+  media: Record<string, Blob>
+}
+
+async function getAllEntries(storeName: string): Promise<Record<string, unknown>> {
+  const database = await openDB()
+  return new Promise((resolve, reject) => {
+    const entries: Record<string, unknown> = {}
+    const tx = database.transaction(storeName, 'readonly')
+    const req = tx.objectStore(storeName).openCursor()
+    req.onsuccess = () => {
+      const cursor = req.result
+      if (cursor) {
+        entries[String(cursor.key)] = cursor.value
+        cursor.continue()
+      } else {
+        resolve(entries)
+      }
+    }
+    req.onerror = () => {
+      console.error('[storage/main] getAllEntries failed:', storeName, req.error)
+      reject(req.error)
+    }
+  })
+}
+
+async function exportAll(): Promise<StoreExport> {
+  const settings = await getAllEntries(SETTINGS_STORE)
+  const media: Record<string, Blob> = {}
+  for (const [id, value] of Object.entries(await getAllEntries(MEDIA_STORE))) {
+    if (value instanceof Blob) media[id] = value
+  }
+  return { settings, media }
+}
+
+async function importAll(data: StoreExport): Promise<void> {
+  const database = await openDB()
+  await new Promise<void>((resolve, reject) => {
+    const tx = database.transaction([SETTINGS_STORE, MEDIA_STORE], 'readwrite')
+    for (const [key, value] of Object.entries(data.settings ?? {})) tx.objectStore(SETTINGS_STORE).put(value, key)
+    for (const [id, blob] of Object.entries(data.media ?? {})) {
+      if (blob instanceof Blob) tx.objectStore(MEDIA_STORE).put(blob, id)
+    }
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => {
+      console.error('[storage/main] importAll failed:', tx.error)
+      reject(tx.error)
+    }
+  })
+}
+
+// ────────────────────────────────────────
+// Migration from the previous site origin
+// ────────────────────────────────────────
+
+/** Storage page of the GitHub Pages site the bookmarklet used before moving to Cloudflare. */
+const LEGACY_ORIGIN_STORAGE_URL = 'https://firsakovae.github.io/qa-tools/storage/'
+const LEGACY_ORIGIN_MIGRATION_KEY = '__legacy-origin-migration'
+const LEGACY_ORIGIN_MAX_ATTEMPTS = 3
+/** Total wait, and the wait for "ready" after the legacy page has loaded (a 404 page never answers). */
+const LEGACY_ORIGIN_TIMEOUT_MS = 5000
+const LEGACY_ORIGIN_READY_AFTER_LOAD_MS = 1500
+
+/** Asks the legacy storage page for all of its data; null when it does not answer or fails. */
+function requestLegacyExport(): Promise<StoreExport | null> {
+  return new Promise((resolve) => {
+    const legacyOrigin = new URL(LEGACY_ORIGIN_STORAGE_URL).origin
+    const requestId = `legacy_${Date.now()}`
+    const frame = document.createElement('iframe')
+    frame.style.display = 'none'
+    frame.src = LEGACY_ORIGIN_STORAGE_URL
+
+    let done = false
+    const finish = (result: StoreExport | null) => {
+      if (done) return
+      done = true
+      clearTimeout(totalTimer)
+      clearTimeout(afterLoadTimer)
+      window.removeEventListener('message', onMessage)
+      frame.remove()
+      resolve(result)
+    }
+    const totalTimer = setTimeout(() => finish(null), LEGACY_ORIGIN_TIMEOUT_MS)
+    let afterLoadTimer: ReturnType<typeof setTimeout> | undefined
+    let ready = false
+    frame.addEventListener('load', () => {
+      if (!ready) afterLoadTimer = setTimeout(() => finish(null), LEGACY_ORIGIN_READY_AFTER_LOAD_MS)
+    })
+
+    function onMessage(event: MessageEvent) {
+      if (event.origin !== legacyOrigin || event.source !== frame.contentWindow) return
+      const data = event.data
+      if (!data || typeof data !== 'object') return
+      if (data[STORAGE_PREFIX] && data.action === 'ready') {
+        ready = true
+        clearTimeout(afterLoadTimer)
+        frame.contentWindow?.postMessage({ [STORAGE_PREFIX]: true, requestId, action: 'exportAll' }, legacyOrigin)
+        return
+      }
+      if (data[STORAGE_RESPONSE_PREFIX] && data.requestId === requestId) {
+        finish(data.error || !data.result ? null : (data.result as StoreExport))
+      }
+    }
+
+    window.addEventListener('message', onMessage)
+    document.documentElement.appendChild(frame)
+  })
+}
+
+async function migrateFromLegacyOrigin(): Promise<void> {
+  if (location.origin === new URL(LEGACY_ORIGIN_STORAGE_URL).origin) return
+
+  const marker = (await getSettings(LEGACY_ORIGIN_MIGRATION_KEY)) as { done?: boolean; attempts?: number } | null
+  if (marker?.done) return
+
+  const current = await getAllEntries(SETTINGS_STORE)
+  delete current[LEGACY_ORIGIN_MIGRATION_KEY]
+  if (Object.keys(current).length > 0) {
+    await setSettings(LEGACY_ORIGIN_MIGRATION_KEY, { done: true })
+    return
+  }
+
+  const legacy = await requestLegacyExport()
+  if (legacy?.settings) delete legacy.settings[LEGACY_ORIGIN_MIGRATION_KEY]
+  if (legacy && Object.keys(legacy.settings ?? {}).length > 0) {
+    await importAll(legacy)
+    await setSettings(LEGACY_ORIGIN_MIGRATION_KEY, { done: true })
+    return
+  }
+
+  // Not reachable, an older build, or empty (e.g. storage access not granted this time):
+  // retry on the next loads, then give up.
+  const attempts = (marker?.attempts ?? 0) + 1
+  await setSettings(LEGACY_ORIGIN_MIGRATION_KEY, { done: attempts >= LEGACY_ORIGIN_MAX_ATTEMPTS, attempts })
+}
+
+// ────────────────────────────────────────
 // postMessage handler
 // ────────────────────────────────────────
 
@@ -416,6 +558,9 @@ async function handleAction(data: Record<string, any>): Promise<{ result?: unkno
       case 'clearAllMedia':
         await clearAllMedia()
         return { result: true }
+
+      case 'exportAll':
+        return { result: await exportAll() }
 
       default:
         return { error: `Unknown action: ${data.action}` }
@@ -464,6 +609,11 @@ window.addEventListener('message', async (event) => {
     await requestUnpartitionedStorage()
     await openDB()
     await migrateFromLegacyDatabases()
+    try {
+      await migrateFromLegacyOrigin()
+    } catch (e) {
+      console.error('[storage/main] migrateFromLegacyOrigin failed:', e)
+    }
 
     window.parent.postMessage(
       {
