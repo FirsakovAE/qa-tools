@@ -2859,6 +2859,14 @@ A request and its response are exported together. The **ignored** badge opens **
 * Removed **Search by Label** in **Props**. The checkbox did not filter the list.\r
 * The **Support Vue Inspector** title lines up with the text of the card.\r
 * Minor layout fixes.\r
+\r
+## [2.7.1] - 2026-11-29\r
+\r
+### Chrome Web Store\r
+\r
+Vue Inspector moves to the Chrome Web Store. The version installed from the archive offers to install it: **Install** opens the store page, **Later** hides the offer for a day.\r
+\r
+Once the store version is installed, the settings are sent to it. The store version asks before importing them. AI API keys and uploaded wallpaper files are not moved. **Remove this version** then uninstalls the archive version: two installed copies interfere with each other on the page. If the settings cannot be sent, **Save settings to file** downloads them for **Options → General → Import** in the store version.\r
 `,_=`---\r
 title: Standalone\r
 ---\r

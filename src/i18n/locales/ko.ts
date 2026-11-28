@@ -805,6 +805,23 @@ const ko: Record<MessageKey, string> = {
   'ai.quotaGemini': '오늘: Gemini 요청 {used}회. 하루 한도는 모델과 Google AI Studio 프로젝트에 따라 다릅니다.{skip}',
   'ai.billingLocal': '내 서버에서 실행',
   'ai.billingAccount': '한도와 결제는 그곳의 계정에서 정해집니다',
+  'migration.installTitle': '이제 Chrome 웹 스토어에서 Vue Inspector를 받을 수 있습니다',
+  'migration.installBody': '아카이브로 설치한 이 버전은 더 이상 업데이트되지 않습니다. Chrome 웹 스토어에서 Vue Inspector를 설치하세요. 자동으로 업데이트되며 설정도 자동으로 옮겨집니다.',
+  'migration.waitingBody': '설치를 기다리는 중입니다. 이 창을 열어 두세요. Chrome 웹 스토어 버전이 설치되면 설정이 자동으로 옮겨집니다.',
+  'migration.transferredTitle': '새 버전으로 설정을 보냈습니다',
+  'migration.transferredBody': 'Chrome 웹 스토어에서 설치한 Vue Inspector를 열고 가져오기를 확인하세요. 그런 다음 이 버전을 삭제하세요. 두 사본이 설치되어 있으면 페이지에서 서로 방해합니다.',
+  'migration.failedTitle': '설정을 옮기지 못했습니다',
+  'migration.failedBody': '설정을 파일로 저장한 뒤 Chrome 웹 스토어 버전에서 불러오세요: 옵션 → 일반 → 가져오기. 그런 다음 이 버전을 삭제하세요.',
+  'migration.later': '나중에',
+  'migration.install': '설치',
+  'migration.openStoreAgain': '스토어 다시 열기',
+  'migration.exportSettings': '설정을 파일로 저장',
+  'migration.uninstall': '이 버전 삭제',
+  'migration.importTitle': '이전 버전의 설정',
+  'migration.importBody': '아카이브로 설치한 Vue Inspector가 설정을 보냈습니다. 가져올까요? 현재 설정을 대체합니다. AI API 키는 옮겨지지 않습니다.',
+  'migration.import': '가져오기',
+  'migration.skip': '건너뛰기',
+  'migration.imported': '설정을 가져왔습니다',
 }
 
 export default ko

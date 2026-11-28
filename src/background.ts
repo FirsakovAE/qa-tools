@@ -572,6 +572,46 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 })
 
+// Chrome Web Store build: settings sent by the zip build (protocol in features/migration/storeMigration.ts).
+// The zip build's ID depends on its folder, so the sender is not checked; the UI asks before importing.
+if (import.meta.env.MODE === 'chrome') {
+    const STORE_PING = 'vue-inspector:store-ping'
+    const STORE_TRANSFER = 'vue-inspector:store-transfer'
+    const PENDING_IMPORT_KEY = 'store-migration-pending'
+    const IMPORT_DONE_KEY = 'store-migration-done'
+
+    const isSettingsJson = (value: unknown): value is string => {
+        if (typeof value !== 'string') return false
+        try {
+            const parsed = JSON.parse(value)
+            return !!parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+        } catch {
+            return false
+        }
+    }
+
+    chrome.runtime.onMessageExternal.addListener((message, _sender, sendResponse) => {
+        if (message?.type === STORE_PING) {
+            sendResponse({ ok: true })
+            return false
+        }
+        if (message?.type !== STORE_TRANSFER || !isSettingsJson(message.payload)) return false
+
+        chrome.storage.local.get(IMPORT_DONE_KEY)
+            .then(async (stored) => {
+                if (!stored[IMPORT_DONE_KEY]) {
+                    await chrome.storage.local.set({ [PENDING_IMPORT_KEY]: message.payload })
+                }
+                sendResponse({ ok: true })
+            })
+            .catch((e) => {
+                console.error('[background] store migration transfer failed:', e)
+                sendResponse({ ok: false })
+            })
+        return true
+    })
+}
+
 // NOTE: Расширение теперь работает через injected UI без popup
 // Action API больше не используется
 

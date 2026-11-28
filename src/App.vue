@@ -10,9 +10,14 @@
   import Navigation from '@/features/Navigation.vue'
   import { Toaster } from '@/components/ui/Toaster'
   import { PhysicalKey } from '@/utils/keyboardLayoutShortcuts'
+  import { useRuntime } from '@/runtime'
+  import StoreMigrationDialog from '@/features/migration/StoreMigrationDialog.vue'
+  import StoreImportDialog from '@/features/migration/StoreImportDialog.vue'
 
   useAutoUnhighlight()
   if (!isChromeStoreBuild) useUpdateChecker()
+
+  const isExtension = useRuntime().capabilities.mode === 'extension'
 
   function applyTheme(theme: 'dark' | 'light') {
     if (theme === 'dark') {
@@ -141,6 +146,10 @@
             </div>
           </div>
           <Toaster :toast-options="{ duration: 5000 }" />
+          <template v-if="isExtension">
+            <StoreImportDialog v-if="isChromeStoreBuild" />
+            <StoreMigrationDialog v-else />
+          </template>
         </div>
       </div>
     </div>

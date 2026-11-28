@@ -805,6 +805,23 @@ const fr: Record<MessageKey, string> = {
   'ai.quotaGemini': 'Aujourd\'hui : {used} requêtes Gemini. Les limites du jour dépendent du modèle et de votre projet Google AI Studio.{skip}',
   'ai.billingLocal': 's\'exécute sur votre serveur',
   'ai.billingAccount': 'limites et facturation définies par votre compte sur ce service',
+  'migration.installTitle': 'Vue Inspector est maintenant sur le Chrome Web Store',
+  'migration.installBody': 'Cette version, installée depuis l’archive, ne recevra plus de mises à jour. Installez Vue Inspector depuis le Chrome Web Store : il se met à jour tout seul et vos paramètres sont transférés automatiquement.',
+  'migration.waitingBody': 'En attente de l’installation. Gardez cette fenêtre ouverte : dès que la version du Chrome Web Store est installée, vos paramètres sont transférés automatiquement.',
+  'migration.transferredTitle': 'Paramètres envoyés à la nouvelle version',
+  'migration.transferredBody': 'Ouvrez Vue Inspector du Chrome Web Store et confirmez l’importation. Supprimez ensuite cette version : deux copies installées se gênent sur la page.',
+  'migration.failedTitle': 'Paramètres non transférés',
+  'migration.failedBody': 'Enregistrez les paramètres dans un fichier et chargez-le dans la version du Chrome Web Store : Options → Général → Importer. Supprimez ensuite cette version.',
+  'migration.later': 'Plus tard',
+  'migration.install': 'Installer',
+  'migration.openStoreAgain': 'Rouvrir la boutique',
+  'migration.exportSettings': 'Enregistrer les paramètres',
+  'migration.uninstall': 'Supprimer cette version',
+  'migration.importTitle': 'Paramètres de la version précédente',
+  'migration.importBody': 'Vue Inspector installé depuis l’archive a envoyé ses paramètres. Les importer ? Ils remplacent les paramètres actuels. Les clés API de l’AI ne sont pas transférées.',
+  'migration.import': 'Importer',
+  'migration.skip': 'Ignorer',
+  'migration.imported': 'Paramètres importés',
 }
 
 export default fr

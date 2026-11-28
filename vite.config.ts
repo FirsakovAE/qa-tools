@@ -221,6 +221,12 @@ export default defineConfig(({ mode }) => {
         writeFileSync(join(sitePath, '_headers'), '/*\n  Access-Control-Allow-Origin: *\n', 'utf-8')
         writeSitemap({ siteDir: sitePath, origin: 'https://vue-inspector.dev' })
 
+        // Переход на Chrome Web Store: флаг для сборки из архива и /install → страница в сторе
+        const storeMigration = JSON.parse(readFileSync(join(process.cwd(), 'store-migration.json'), 'utf-8'))
+        writeFileSync(join(sitePath, 'store-migration.json'), JSON.stringify(storeMigration, null, 2), 'utf-8')
+        const installTarget = storeMigration.enabled ? storeMigration.storeUrl : '/'
+        writeFileSync(join(sitePath, '_redirects'), `/install ${installTarget} 302\n`, 'utf-8')
+
         // 6. Временно: docs/ (GitHub Pages) — редирект на Cloudflare
         writeGithubPagesRedirect({
           siteDir: sitePath,
