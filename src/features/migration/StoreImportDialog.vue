@@ -65,15 +65,15 @@ onUnmounted(() => chrome.storage.onChanged.removeListener(onStorageChanged))
 <template>
   <AlertDialog v-model:open="open">
     <AlertDialogContent class="gap-6 sm:max-w-md">
-      <AlertDialogHeader>
+      <AlertDialogHeader class="text-left">
         <AlertDialogTitle>{{ t('migration.importTitle') }}</AlertDialogTitle>
         <AlertDialogDescription class="text-left">
           {{ t('migration.importBody') }}
         </AlertDialogDescription>
       </AlertDialogHeader>
 
-      <AlertDialogFooter class="sm:justify-end">
-        <AlertDialogCancel @click="finish(false)">{{ t('migration.skip') }}</AlertDialogCancel>
+      <AlertDialogFooter class="flex-row flex-wrap justify-end gap-2">
+        <AlertDialogCancel class="mt-0" @click="finish(false)">{{ t('migration.skip') }}</AlertDialogCancel>
         <Button @click="finish(true)">{{ t('migration.import') }}</Button>
       </AlertDialogFooter>
     </AlertDialogContent>

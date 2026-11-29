@@ -227,6 +227,14 @@ export default defineConfig(({ mode }) => {
         const installTarget = storeMigration.enabled ? storeMigration.storeUrl : '/'
         writeFileSync(join(sitePath, '_redirects'), `/install ${installTarget} 302\n`, 'utf-8')
 
+        // Pages Functions (functions/_middleware.ts) только там, где считаем запуски букмарклета и скачивания zip;
+        // остальные файлы остаются статикой без вызова функций
+        writeFileSync(join(sitePath, '_routes.json'), JSON.stringify({
+          version: 1,
+          include: ['/loader.js', '/releases/*'],
+          exclude: [],
+        }, null, 2), 'utf-8')
+
         // 6. Временно: docs/ (GitHub Pages) — редирект на Cloudflare
         writeGithubPagesRedirect({
           siteDir: sitePath,

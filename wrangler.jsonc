@@ -4,5 +4,9 @@
   "name": "vue-inspector",
   "compatibility_date": "2026-11-28",
   // Assembled by `npm run build` (vite.config.ts → prepare-site).
-  "pages_build_output_dir": "./.cloudflare/site"
+  "pages_build_output_dir": "./.cloudflare/site",
+  // Bookmark launches and zip downloads, written by functions/_middleware.ts; read with `npm run stats`.
+  "analytics_engine_datasets": [
+    { "binding": "USAGE", "dataset": "vue_inspector_usage" }
+  ]
 }

@@ -121,15 +121,15 @@ onUnmounted(stopPolling)
 <template>
   <AlertDialog v-model:open="open">
     <AlertDialogContent class="gap-6 sm:max-w-md">
-      <AlertDialogHeader>
+      <AlertDialogHeader class="text-left">
         <AlertDialogTitle>{{ title }}</AlertDialogTitle>
         <AlertDialogDescription class="text-left">
           {{ body }}
         </AlertDialogDescription>
       </AlertDialogHeader>
 
-      <AlertDialogFooter class="sm:justify-end">
-        <AlertDialogCancel>{{ t('migration.later') }}</AlertDialogCancel>
+      <AlertDialogFooter class="flex-row flex-wrap justify-end gap-2">
+        <AlertDialogCancel class="mt-0">{{ t('migration.later') }}</AlertDialogCancel>
         <Button v-if="step === 'install'" @click="install">
           {{ t('migration.install') }}
         </Button>
