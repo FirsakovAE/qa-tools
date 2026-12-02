@@ -1,0 +1,55 @@
+/* The shared stylesheet sizes #app for the inspector panel. The landing page scrolls. */
+html.site,
+html.site body {
+  min-height: 100%;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+html.site {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+html.site body {
+  margin: 0;
+}
+
+html.site #app {
+  width: auto;
+  height: auto;
+  min-height: 100vh;
+  display: block;
+  flex: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Soft violet halos behind the page edges and the main headings. */
+.site-edge-glow {
+  position: fixed;
+  z-index: 0;
+  width: 55rem;
+  height: 90rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(139 92 246 / 0.253), rgb(124 58 237 / 0.053) 55%, transparent 72%);
+  filter: blur(45px);
+  pointer-events: none;
+}
+
+.site-edge-glow-left { left: -30.5rem; top: 12vh; }
+.site-edge-glow-right { right: -30.5rem; top: 38vh; }
+
+.site-heading-glow {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 0;
+  width: min(90rem, 100vw);
+  height: 22.5rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(ellipse, rgb(168 85 247 / 0.28), rgb(109 40 217 / 0.08) 45%, transparent 70%);
+  filter: blur(55px);
+  pointer-events: none;
+}

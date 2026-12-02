@@ -3,13 +3,11 @@ import { ref, computed } from 'vue'
 import { useI18n } from '@/i18n'
 import type { InspectorSettings } from '@/settings/inspectorSettings'
 import { Button } from '@/components/ui/button'
-import { ExternalLink, BookOpen, FileText, RefreshCw, Loader2 } from 'lucide-vue-next'
+import { ExternalLink, BookOpen, FileText, Loader2 } from 'lucide-vue-next'
 import { useRuntime } from '@/runtime'
-import { isChromeStoreBuild } from '@/distribution'
 import {
   fetchReleaseByTag,
   fetchLatestRelease,
-  compareVersions,
   getPublishedDocsIntroductionUrl,
   type ReleaseDisplayInfo,
 } from '@/services/releaseService'
@@ -36,7 +34,6 @@ const appVersion = computed(() => {
 })
 
 const loadingReleaseNotes = ref(false)
-const loadingCheckUpdates = ref(false)
 
 const docsIntroductionUrl = getPublishedDocsIntroductionUrl()
 
@@ -92,46 +89,6 @@ async function handleReleaseNotes() {
     loadingReleaseNotes.value = false
   }
 }
-
-async function handleCheckUpdates() {
-  loadingCheckUpdates.value = true
-  try {
-    const result = await fetchLatestRelease()
-
-    if (result.error || !result.release) {
-      emit('show-release', {
-        type: 'release-notes',
-        body: '',
-        version: '',
-        downloadUrl: null,
-        error: result.error || t('update.noData'),
-      })
-      return
-    }
-
-    const remoteVersion = result.release.tag_name.replace(/^v/, '')
-    const localVersion = runtime.getManifest()?.version || '0.0.0'
-    const hasUpdate = compareVersions(remoteVersion, localVersion) > 0
-
-    emit('show-release', {
-      type: hasUpdate ? 'update-available' : 'up-to-date',
-      body: result.release.body || t('update.noNotes'),
-      version: remoteVersion,
-      downloadUrl: result.release.assets?.[0]?.browser_download_url ?? null,
-    })
-  } catch (error) {
-    console.error('[settings/AboutSection] handleCheckUpdates failed:', error)
-    emit('show-release', {
-      type: 'release-notes',
-      body: '',
-      version: '',
-      downloadUrl: null,
-      error: error instanceof Error ? error.message : t('update.checkFailed'),
-    })
-  } finally {
-    loadingCheckUpdates.value = false
-  }
-}
 </script>
 
 <template>
@@ -161,19 +118,6 @@ async function handleCheckUpdates() {
           <Loader2 v-if="loadingReleaseNotes" class="w-3.5 h-3.5 animate-spin" />
           <FileText v-else class="w-3.5 h-3.5" />
           {{ t('about.releaseNotes') }}
-        </Button>
-
-        <Button
-          v-if="isExtension && !isChromeStoreBuild"
-          variant="outline"
-          size="sm"
-          class="justify-start h-8 gap-2"
-          :disabled="loadingCheckUpdates"
-          @click="handleCheckUpdates"
-        >
-          <Loader2 v-if="loadingCheckUpdates" class="w-3.5 h-3.5 animate-spin" />
-          <RefreshCw v-else class="w-3.5 h-3.5" />
-          {{ t('about.checkUpdates') }}
         </Button>
       </div>
     </div>

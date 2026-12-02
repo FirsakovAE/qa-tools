@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build && vite build --mode chrome",
+    "dev:site": "vite --config vite.site.config.ts",
+    "build": "vue-tsc -b && vite build",
     "build:extension": "vue-tsc -b && vite build",
     "docs:dev": "vitepress dev documentation",
     "docs:build": "node --require ./scripts/win-realpath.cjs ./node_modules/vitepress/bin/vitepress.js build documentation",

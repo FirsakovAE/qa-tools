@@ -11,8 +11,7 @@ import { writeReleaseFeed } from './scripts/releaseFeed.ts'
 import { writeGithubPagesRedirect } from './scripts/githubPagesRedirect.ts'
 import { writeSitemap } from './scripts/sitemap.ts'
 
-export default defineConfig(({ mode }) => {
-  const chromeStore = mode === 'chrome'
+export default defineConfig(() => {
   let bundleDir = ''
   return {
   base: './',
@@ -88,11 +87,6 @@ export default defineConfig(({ mode }) => {
       },
       closeBundle() {
         const distPath = bundleDir
-        if (chromeStore) {
-          const standalonePath = join(distPath, 'standalone')
-          if (existsSync(standalonePath)) rmSync(standalonePath, { recursive: true, force: true })
-          return
-        }
         // Сайт для Cloudflare Pages (корень домена): лендинг, standalone, релизы, VitePress в /docs/
         const sitePath = join(process.cwd(), '.cloudflare', 'site')
 
@@ -130,38 +124,25 @@ export default defineConfig(({ mode }) => {
           writeFileSync(injectedUiHtmlPath, content, 'utf-8')
         }
 
-        // Исправляем пути в index.html лендинга
-        const indexHtmlPath = join(sitePath, 'index.html')
-        if (existsSync(indexHtmlPath)) {
-          let content = readFileSync(indexHtmlPath, 'utf-8')
-
-          // Исправляем пути к assets (убираем ведущий слеш)
-          content = content.replace(/src="\/assets\//g, 'src="assets/')
-
-          // Извлекаем inline-скрипт, применяем правки путей и сохраняем как main.js.
-          // Это гарантирует, что любые изменения в public/standalone/index.html
-          // автоматически попадают в main.js сайта при сборке.
-          // Extract first script (bookmarklet, carousel, fade-in); second script (fetch) stays inline
-          const inlineScriptPattern = /  <script>([\s\S]*?)<\/script>(?=\s*<script>|\s*<\/body>)/
-          const inlineMatch = content.match(inlineScriptPattern)
-
-          if (inlineMatch) {
-            let scriptContent = inlineMatch[1]
-
-            // Путь loader.js: на сайте он лежит в корне, а не в standalone/
-            scriptContent = scriptContent.replace(
-              /\/standalone\/loader\.js/g,
-              '/loader.js'
-            )
-
-            const mainJsPath = join(sitePath, 'main.js')
-            writeFileSync(mainJsPath, scriptContent.trim(), 'utf-8')
-          }
-
-          // Заменяем первый inline script на подключение внешнего файла (второй — fetch — остаётся inline)
-          const externalScriptTag = `  <script src="./main.js"></script>\n`
-          content = content.replace(inlineScriptPattern, externalScriptTag)
-          writeFileSync(indexHtmlPath, content, 'utf-8')
+        // Лендинг — отдельное Vue-приложение (vite.site.config.ts). Поверх копий standalone,
+        // чтобы index.html и его ассеты заменили монолитную страницу.
+        const viteBin = join(process.cwd(), 'node_modules', 'vite', 'bin', 'vite.js')
+        execFileSync(process.execPath, [viteBin, 'build', '--config', join(process.cwd(), 'vite.site.config.ts')], {
+          stdio: 'inherit',
+          cwd: process.cwd(),
+          env: process.env,
+        })
+        const landingDir = join(process.cwd(), 'dist-site')
+        const landingHtml = join(landingDir, 'index.html')
+        if (!existsSync(landingHtml)) {
+          throw new Error('Site landing build did not produce dist-site/index.html')
+        }
+        copyFileSync(landingHtml, join(sitePath, 'index.html'))
+        const landingAssets = join(landingDir, 'assets')
+        if (existsSync(landingAssets)) {
+          const assetsDest = join(sitePath, 'assets')
+          if (!existsSync(assetsDest)) mkdirSync(assetsDest, { recursive: true })
+          cpSync(landingAssets, assetsDest, { recursive: true, force: true })
         }
 
         // =============================
@@ -242,7 +223,7 @@ export default defineConfig(({ mode }) => {
     },
   },
   build: {
-    outDir: chromeStore ? 'chrome' : 'dist',
+    outDir: 'dist',
     assetsDir: 'assets',
     rollupOptions: {
       input: {

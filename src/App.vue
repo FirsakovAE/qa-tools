@@ -2,8 +2,6 @@
   import { computed, watch, onMounted, onUnmounted } from 'vue'
   import { Infusion } from '@/components/ui/infusion'
   import { useAutoUnhighlight } from '@/composables/useAutoUnhighlight'
-  import { useUpdateChecker } from '@/composables/useUpdateChecker'
-  import { isChromeStoreBuild } from '@/distribution'
   import { inspectorState, useInspectorSettings } from '@/settings/useInspectorSettings'
   import { mediaUrls } from '@/settings/mediaStore'
   import { wallpapers, defaultWallpaperUrl } from '@/assets/wallpapers'
@@ -11,11 +9,9 @@
   import { Toaster } from '@/components/ui/Toaster'
   import { PhysicalKey } from '@/utils/keyboardLayoutShortcuts'
   import { useRuntime } from '@/runtime'
-  import StoreMigrationDialog from '@/features/migration/StoreMigrationDialog.vue'
   import StoreImportDialog from '@/features/migration/StoreImportDialog.vue'
 
   useAutoUnhighlight()
-  if (!isChromeStoreBuild) useUpdateChecker()
 
   const isExtension = useRuntime().capabilities.mode === 'extension'
 
@@ -146,10 +142,7 @@
             </div>
           </div>
           <Toaster :toast-options="{ duration: 5000 }" />
-          <template v-if="isExtension">
-            <StoreImportDialog v-if="isChromeStoreBuild" />
-            <StoreMigrationDialog v-else />
-          </template>
+          <StoreImportDialog v-if="isExtension" />
         </div>
       </div>
     </div>

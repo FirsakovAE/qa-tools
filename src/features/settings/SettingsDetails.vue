@@ -10,7 +10,6 @@ import { propOverridePathLabel } from '@/utils/propOverrides'
 import JsonEditor from '@/components/JsonEditor.vue'
 import { replaceHeaderLinkRulesForHeaderName } from '@/utils/networkHeaderLinks'
 import type { ReleaseDisplayInfo } from '@/services/releaseService'
-import { isChromeStoreBuild } from '@/distribution'
 import { mediaUrls, getMediaBlob, getWallpaperBlob } from '@/settings/mediaStore'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Button } from '@/components/ui/button'
@@ -68,7 +67,6 @@ const emit = defineEmits<{
   (e: 'close'): void
   (e: 'close-release'): void
   (e: 'ignore-version', version: string): void
-  (e: 'download-update', url: string): void
   (e: 'edit'): void
   (e: 'pinia-favorite-edit-done', newId?: string): void
   (e: 'site-list-edit-done'): void
@@ -500,16 +498,6 @@ function formatBreakpointUrl(bp: BreakpointItem): string {
                 >
                   <EyeOff class="w-3.5 h-3.5" />
                   {{ t('about.ignore') }}
-                </Button>
-                <Button
-                  v-if="!isChromeStoreBuild"
-                  size="sm"
-                  class="gap-1.5"
-                  :disabled="!releaseInfo.downloadUrl"
-                  @click="releaseInfo!.downloadUrl && emit('download-update', releaseInfo!.downloadUrl)"
-                >
-                  <Download class="w-3.5 h-3.5" />
-                  {{ t('about.download') }}
                 </Button>
               </div>
             </div>

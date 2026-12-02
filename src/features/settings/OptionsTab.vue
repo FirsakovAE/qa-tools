@@ -328,16 +328,6 @@ async function handleIgnoreVersion(version: string) {
   }
 }
 
-function handleDownloadUpdate(url: string) {
-  const link = document.createElement('a')
-  link.href = url
-  link.download = ''
-  link.style.display = 'none'
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-}
-
 const optionsDetailsActive = computed(() =>
   !!selectedItem.value || !!editMode.value || !!(releaseInfo.value && activeSection.value === 'about')
 )
@@ -746,7 +736,6 @@ onMounted(async () => {
           @prop-override-edit-done="propOverrideEditId = null"
           @close-release="handleCloseRelease"
           @ignore-version="handleIgnoreVersion"
-          @download-update="handleDownloadUpdate"
           @edit="handleEditFromDetails"
           @pinia-favorite-edit-done="handlePiniaFavoriteEditDone"
           @site-list-edit-done="handleSiteListEditDone"
