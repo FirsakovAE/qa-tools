@@ -163,11 +163,11 @@ function initials(name: string): string {
           {{ USDT_ADDRESS }}
         </p>
         <div class="flex flex-wrap justify-center gap-3">
+          <Button variant="outline" type="button" @click="open = false">Close</Button>
           <Button variant="outline" type="button" @click="copyAddress">
             <component :is="copied ? Check : Copy" class="mr-2 h-4 w-4" />
             {{ copied ? 'Copied' : 'Copy address' }}
           </Button>
-          <Button variant="outline" type="button" @click="open = false">Close</Button>
         </div>
       </DialogContent>
     </Dialog>
