@@ -1,18 +1,32 @@
 /**
  * Bookmark launches and zip downloads written by functions/_middleware.ts to Analytics Engine.
  *
- *   CLOUDFLARE_API_TOKEN=... npm run stats            # last 30 days
- *   CLOUDFLARE_API_TOKEN=... npm run stats -- 7       # last 7 days (Analytics Engine keeps 90)
+ *   npm run stats            # last 30 days
+ *   npm run stats -- 7       # last 7 days (Analytics Engine keeps 90)
  *
- * The token needs Account → Account Analytics → Read.
+ * Token: CF_ANALYTICS_TOKEN, with Account → Account Analytics → Read. Not CLOUDFLARE_API_TOKEN:
+ * Wrangler prefers that variable over `wrangler login`, and deploys would run with the read-only token.
  */
+import { execFileSync } from 'node:child_process'
+
+/** `setx` writes HKCU\Environment, which terminals started earlier do not see until restart. */
+function savedWindowsVariable(name) {
+  if (process.platform !== 'win32') return undefined
+  try {
+    const out = execFileSync('reg', ['query', 'HKCU\\Environment', '/v', name], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] })
+    return out.match(new RegExp(`${name}\\s+REG_\\w+\\s+(.+)`))?.[1].trim()
+  } catch {
+    return undefined
+  }
+}
+
 const ACCOUNT_ID = process.env.CLOUDFLARE_ACCOUNT_ID || '8623920833d385e8ab05872277d7181e'
-const TOKEN = process.env.CLOUDFLARE_API_TOKEN
+const TOKEN = process.env.CF_ANALYTICS_TOKEN || savedWindowsVariable('CF_ANALYTICS_TOKEN')
 const DATASET = 'vue_inspector_usage'
 const days = Math.min(90, Math.max(1, Number(process.argv[2]) || 30))
 
 if (!TOKEN) {
-  console.error('Set CLOUDFLARE_API_TOKEN (Account → Account Analytics → Read).')
+  console.error('Set CF_ANALYTICS_TOKEN (Account → Account Analytics → Read).')
   process.exit(1)
 }
 
@@ -46,9 +60,19 @@ const [totals, daily, versions, countries, bots] = await Promise.all([
     WHERE ${period} AND blob4 = 'bot' GROUP BY event ORDER BY event`),
 ])
 
+function print(title, rows) {
+  console.log(title)
+  if (rows.length) console.table(rows)
+  else console.log('  no data\n')
+}
+
 console.log(`\nLast ${days} days (bots excluded)\n`)
-console.log('Totals'); console.table(totals)
-console.log('By day'); console.table(daily)
-console.log('Downloads by version'); console.table(versions)
-console.log('Top countries'); console.table(countries)
-console.log('Bots and scripts (not counted above)'); console.table(bots)
+if (!totals.length && !bots.length) {
+  console.log('No events yet. Data appears about a minute after the first /loader.js or zip request on the deployed site.')
+  process.exit(0)
+}
+print('Totals', totals)
+print('By day', daily)
+print('Downloads by version', versions)
+print('Top countries', countries)
+print('Bots and scripts (not counted above)', bots)

@@ -22,16 +22,7 @@ export default defineConfig(({ mode }) => {
     basicSsl(),
     viteStaticCopy({
       targets: [
-        {
-          src: 'manifest.json',
-          dest: '.',
-          transform: (content: string) => {
-            if (!chromeStore) return content
-            const manifest = JSON.parse(content)
-            manifest.permissions = manifest.permissions.filter((p: string) => p !== 'scripting')
-            return JSON.stringify(manifest, null, 2)
-          },
-        },
+        { src: 'manifest.json', dest: '.' },
         { src: 'public/_locales/*', dest: '_locales' },
         { src: 'public/icons/*', dest: 'icons' },
         { src: 'public/defaultSettings.json', dest: '.' },

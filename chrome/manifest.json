@@ -19,56 +19,40 @@
     }
   },
   "permissions": [
-    "activeTab",
     "storage",
     "webRequest",
     "clipboardWrite"
   ],
-  "host_permissions": [
-    "<all_urls>"
-  ],
+  "host_permissions": ["<all_urls>"],
   "devtools_page": "devtools/devtools.html",
   "background": {
     "service_worker": "js/background.js"
   },
   "content_scripts": [
     {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "js/ws-early.js"
-      ],
+      "matches": ["<all_urls>"],
+      "js": ["js/ws-early.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "js/content.js"
-      ],
+      "matches": ["<all_urls>"],
+      "js": ["js/content.js"],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
       "resources": [
-        "assets/*",
-        "js/*",
-        "icons/*",
-        "injected_ui/*",
-        "devtools/*"
+        "injected_ui/index.html",
+        "js/injected.js"
       ],
-      "matches": [
-        "<all_urls>"
-      ]
+      "matches": ["<all_urls>"]
     }
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
   },
-  "minimum_chrome_version": "88",
+  "minimum_chrome_version": "111",
   "incognito": "spanning"
 }

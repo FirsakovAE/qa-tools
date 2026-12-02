@@ -19,8 +19,6 @@
     }
   },
   "permissions": [
-    "scripting",
-    "activeTab",
     "storage",
     "webRequest",
     "clipboardWrite"
@@ -46,11 +44,8 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "assets/*",
-        "js/*",
-        "icons/*",
-        "injected_ui/*",
-        "devtools/*"
+        "injected_ui/index.html",
+        "js/injected.js"
       ],
       "matches": ["<all_urls>"]
     }
@@ -58,6 +53,6 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
   },
-  "minimum_chrome_version": "88",
+  "minimum_chrome_version": "111",
   "incognito": "spanning"
 }
