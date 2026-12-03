@@ -112,6 +112,10 @@ export default defineConfig(() => {
             cpSync(srcPath, destPath, { recursive: true, force: true })
           }
         })
+        const faviconSrc = join(sitePath, 'icons', 'icon32.png')
+        if (existsSync(faviconSrc)) {
+          copyFileSync(faviconSrc, join(sitePath, 'favicon.ico'))
+        }
 
         // Исправляем пути в injected_ui/index.html сайта
         const injectedUiHtmlPath = join(sitePath, 'injected_ui', 'index.html')

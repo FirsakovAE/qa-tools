@@ -22,6 +22,10 @@ const CONTENT_TYPES: Record<string, string> = {
 function siteStatic(): Plugin {
   function resolveFile(urlPath: string): string | null {
     if (urlPath.includes('..') || urlPath.includes('\0')) return null
+    if (urlPath === '/favicon.ico') {
+      const favicon = join(projectRoot, 'public', 'icons', 'icon32.png')
+      return existsSync(favicon) ? favicon : null
+    }
     const base = urlPath.startsWith('/icons/')
       ? join(projectRoot, 'public')
       : join(projectRoot, 'public', 'standalone')
@@ -52,7 +56,10 @@ function siteStatic(): Plugin {
           next()
           return
         }
-        res.setHeader('Content-Type', CONTENT_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream')
+        const contentType = urlPath === '/favicon.ico'
+          ? 'image/png'
+          : CONTENT_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream'
+        res.setHeader('Content-Type', contentType)
         createReadStream(file).pipe(res)
       })
     },
