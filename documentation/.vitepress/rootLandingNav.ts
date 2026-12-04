@@ -1,7 +1,8 @@
 /**
- * Site landing at `{prefix}/index.html`, outside VitePress `base` (`{prefix}/docs/`).
+ * Site landing outside VitePress `base` (`{prefix}/docs/`).
+ * Extensionless: Cloudflare Pages answers `/index.html` with a 308 to `/`.
  */
 export function resolveRootLandingHref(siteBase: string): string {
   const prefix = siteBase.replace(/\/docs\/$/, '/')
-  return prefix === '/' ? '/index.html' : `${prefix.replace(/\/$/, '')}/index.html`
+  return prefix === '/' ? '/' : `${prefix.replace(/\/$/, '')}/`
 }

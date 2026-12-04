@@ -260,7 +260,7 @@ Settings and saved media are stored in **browser profile storage** (separate fro
 \r
 ## Installation\r
 \r
-1. Open the <a href="../../index.html#installation" target="_self" rel="noopener">installation section</a> on the main project page.\r
+1. Open the <a href="/#installation" target="_self" rel="noopener">installation section</a> on the main project page.\r
 2. Download the latest extension archive;\r
 3. Extract it to a convenient folder;\r
 4. Open \`chrome://extensions/\`;\r
@@ -2883,7 +2883,7 @@ Standalone uses **its own local storage**: settings and media persist between la
 \r
 ## Installation\r
 \r
-1. Open the <a href="../../index.html#installation" target="_self" rel="noopener">installation section</a> on the main project page.\r
+1. Open the <a href="/#installation" target="_self" rel="noopener">installation section</a> on the main project page.\r
 2. Under **Bookmarklet Mode**, drag the **Vue Inspector** button to the browser bookmarks bar.\r
 \r
 ---\r

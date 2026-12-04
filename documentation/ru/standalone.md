@@ -14,7 +14,7 @@ Standalone использует **своё локальное хранилище
 
 ## Установка
 
-1. Перейдите в <a href="../../index.html#installation" target="_self" rel="noopener">раздел установки</a> на главной странице сайта.
+1. Перейдите в <a href="/#installation" target="_self" rel="noopener">раздел установки</a> на главной странице сайта.
 2. В блоке **Bookmarklet Mode** перетащите кнопку **Vue Inspector** в панель закладок браузера.
 
 ---

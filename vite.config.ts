@@ -201,7 +201,19 @@ export default defineConfig(() => {
         const storeMigration = JSON.parse(readFileSync(join(process.cwd(), 'store-migration.json'), 'utf-8'))
         writeFileSync(join(sitePath, 'store-migration.json'), JSON.stringify(storeMigration, null, 2), 'utf-8')
         const installTarget = storeMigration.enabled ? storeMigration.storeUrl : '/'
-        writeFileSync(join(sitePath, '_redirects'), `/install ${installTarget} 302\n`, 'utf-8')
+        // `/ru` is not a page: Russian docs live at `/docs/ru/`. Google extracts `/ru/`
+        // from the VitePress locale payload and otherwise records a 404.
+        writeFileSync(
+          join(sitePath, '_redirects'),
+          [
+            `/install ${installTarget} 302`,
+            '/ru /docs/ru/ 301',
+            '/ru/ /docs/ru/ 301',
+            '/ru/* /docs/ru/:splat 301',
+            '',
+          ].join('\n'),
+          'utf-8',
+        )
 
         // Pages Functions (functions/_middleware.ts) только там, где считаем запуски букмарклета и скачивания zip;
         // остальные файлы остаются статикой без вызова функций

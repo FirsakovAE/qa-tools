@@ -1,7 +1,10 @@
 import { defineConfig } from 'vitepress'
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { resolveRootLandingHref } from './rootLandingNav'
+
+const SITE_ORIGIN = 'https://vue-inspector.dev'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -17,7 +20,7 @@ function vitepressBase(): string {
 
 const base = vitepressBase()
 
-/** Site-root landing `/index.html` (outside VitePress `…/docs/`). Logo uses raw href; nav uses `VPNavBarRootLandingLink`. */
+/** Site-root landing `/` (outside VitePress `…/docs/`). Logo uses raw href; nav uses `VPNavBarRootLandingLink`. */
 function landingHref(): string {
   return resolveRootLandingHref(base)
 }
@@ -108,15 +111,57 @@ function faviconHead(): [string, Record<string, string>][] {
   ]
 }
 
+/** `store/state.md` → `/docs/store/state`, `ru/index.md` → `/docs/ru/`. */
+function canonicalPath(page: string): string {
+  const withoutExt = page.replace(/\\/g, '/').replace(/\.md$/, '')
+  if (withoutExt === 'index') return '/docs/'
+  if (withoutExt.endsWith('/index')) return `/docs/${withoutExt.slice(0, -'index'.length)}`
+  return `/docs/${withoutExt}`
+}
+
+/** Path of the English page that corresponds to this URL, without `/docs/`. */
+function englishRest(path: string): string {
+  const rest = path.slice('/docs/'.length)
+  if (rest === 'ru' || rest === 'ru/') return ''
+  if (rest.startsWith('ru/')) return rest.slice('ru/'.length)
+  return rest
+}
+
 export default defineConfig({
   base,
+  /**
+   * Links omit `.html`. Cloudflare Pages still stores `*.html` and 308s a request for
+   * `page.html` to `page`; linking the clean URL is what gets indexed.
+   */
+  cleanUrls: true,
   outDir: resolve(__dirname, '../../.cloudflare/site/docs'),
   vite: {
     /** `install/*.svg` + `icons/*.png` (PNG duplicated from `public/icons` for one `publicDir`). */
     publicDir: resolve(__dirname, '../public'),
   },
   head: faviconHead(),
-  ignoreDeadLinks: [/^\.\/?(\.\.\/)+index(\.html)?$/],
+  ignoreDeadLinks: [/^\.\/?(\.\.\/)+index(\.html)?$/, /^\/#/],
+  transformHead(context) {
+    if (context.page === '404.md') return
+    const path = canonicalPath(context.page)
+    const rest = englishRest(path)
+    const enPath = rest ? `/docs/${rest}` : '/docs/'
+    const ruPath = rest ? `/docs/ru/${rest}` : '/docs/ru/'
+    const docsRoot = resolve(__dirname, '..')
+    const head: [string, Record<string, string>][] = [
+      ['link', { rel: 'canonical', href: `${SITE_ORIGIN}${path}` }],
+    ]
+    if (existsSync(resolve(docsRoot, rest ? `${rest}.md` : 'index.md'))) {
+      head.push(
+        ['link', { rel: 'alternate', hreflang: 'en', href: `${SITE_ORIGIN}${enPath}` }],
+        ['link', { rel: 'alternate', hreflang: 'x-default', href: `${SITE_ORIGIN}${enPath}` }],
+      )
+    }
+    if (existsSync(resolve(docsRoot, rest ? `ru/${rest}.md` : 'ru/index.md'))) {
+      head.push(['link', { rel: 'alternate', hreflang: 'ru', href: `${SITE_ORIGIN}${ruPath}` }])
+    }
+    return head
+  },
   /**
    * Local search must live here, not under `locales[*].themeConfig.search`,
    * or the search box / Ctrl+K won’t render (vitepress#3141).

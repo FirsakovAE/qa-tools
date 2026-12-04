@@ -14,7 +14,7 @@ Settings and saved media are stored in **browser profile storage** (separate fro
 
 ## Installation
 
-1. Open the <a href="../../index.html#installation" target="_self" rel="noopener">installation section</a> on the main project page.
+1. Open the <a href="/#installation" target="_self" rel="noopener">installation section</a> on the main project page.
 2. Download the latest extension archive;
 3. Extract it to a convenient folder;
 4. Open `chrome://extensions/`;

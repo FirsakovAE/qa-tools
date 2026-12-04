@@ -6,8 +6,8 @@ export const icon48 = './icons/icon48.png'
 export const STORE_URL = 'https://chromewebstore.google.com/detail/gedidpmdbpfhefljmlhhpohnjjanlcbn'
 export const BOOSTY_URL = 'https://boosty.to/adambarmy'
 export const USDT_ADDRESS = 'TPStwFujav3ZZATYb43iwHrrpMCZaoud84'
-export const DOCS_HREF = './docs/index.html'
-export const RELEASE_HISTORY_HREF = './docs/releases/history.html'
+export const DOCS_HREF = './docs/'
+export const RELEASE_HISTORY_HREF = './docs/releases/history'
 
 export const navLinks = [
   { href: '#features', label: 'Features' },

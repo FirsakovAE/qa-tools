@@ -37,7 +37,7 @@ export const SITE_ROOT = 'https://vue-inspector.dev'
  * English docs entry: home page is the introduction (VitePress `base` = `/docs/`).
  */
 export function getPublishedDocsIntroductionUrl(): string {
-  return `${SITE_ROOT}/docs/index.html`
+  return `${SITE_ROOT}/docs/`
 }
 
 const RELEASE_FEED_ROOT = `${SITE_ROOT}/releases`

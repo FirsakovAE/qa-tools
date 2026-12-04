@@ -14,7 +14,7 @@ Standalone uses **its own local storage**: settings and media persist between la
 
 ## Installation
 
-1. Open the <a href="../../index.html#installation" target="_self" rel="noopener">installation section</a> on the main project page.
+1. Open the <a href="/#installation" target="_self" rel="noopener">installation section</a> on the main project page.
 2. Under **Bookmarklet Mode**, drag the **Vue Inspector** button to the browser bookmarks bar.
 
 ---

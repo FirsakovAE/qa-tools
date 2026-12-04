@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 /**
- * Link to repo root landing (`/{repo}/index.html`), outside VitePress `…/docs/`.
+ * Link to repo root landing (`/`), outside VitePress `…/docs/`.
  * Registered globally; use nav `{ component: 'VPNavBarRootLandingLink', props: { text: '…' } }`
  * (nav `link` is always rewritten with `base` by VPLink).
  */
